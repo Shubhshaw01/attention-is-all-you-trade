@@ -48,6 +48,10 @@ __pycache__/
 *.err
 *.pid
 
+data/
+./
+
+
 # =========================
 # Editors / OS junk
 # (Mac and Windows users, we see you)
