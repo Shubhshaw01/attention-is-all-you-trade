@@ -1,15 +1,15 @@
 # Week 2: The Variant Builds a Bot
 
-Peter builds his first trading bot to beat Flash's buy-and-hold.
+Ned, the Watcher and one uninvited guest build a trading bot, test it on Flash's tape, then take it to the tape that broke.
 
-> **A word from The Watcher.** Hello everyone, week1 was easy but this one gets overwhelming sometimes, so i will give hints in some places, 
+> A word from The Watcher. Hello everyone. Week 1 was easy. Week 2 is not, and I know it. In the comics, the Watcher is sworn never to interfere. I'm going to interfere. Whenever a line starts with The Watcher:, that's me breaking my oath to give you a hint.
 
 ## Overview
 
 This week you build the **data foundation** for the entire course.  
 By the end you will have a pipeline that downloads raw OHLCV market data,
-engineers 20+ technical features from scratch, and saves a clean feature CSV
-that the models in later weeks will consume.
+computes 10 technical indicators from scratch, and turns them into a
+rule-based trading bot.
 
 ## Learning Objectives
 
@@ -26,14 +26,11 @@ that the models in later weeks will consume.
 ```
 week2-trading/
 ├── data_loading.ipynb          ← Notebook 1: download + explore
-├── technical_indicators.ipynb  ← Notebook 2: implement all indicators
+├── technical_indicators.ipynb  ← Notebook 2: indicators + the bot
 ├── data/
-│   ├── raw/                    ← raw OHLCV CSVs  (auto-created)
-│   │   ├── SPY.csv
-│   │   ├── AAPL.csv
-│   │   └── ...
-│   └── processed/              ← feature CSVs    (auto-created)
-│       ├── SPY_features.csv
+│   └── raw/                    ← raw OHLCV CSVs  (auto-created)
+│       ├── SPY.csv
+│       ├── AAPL.csv
 │       └── ...
 └── README.md
 ```
@@ -78,21 +75,24 @@ Implement **10 indicators** using only `pandas` and `numpy` — no TA libraries.
 | 10 | VWAP (rolling 20-day) | Volume / Price | `vwap_ratio` |
 | — | Z-Score (20-day) | Mean-reversion | `z_score_20` |
 
-The notebook ends by saving a complete feature CSV to `data/processed/<SYMBOL>_features.csv`.
-
 **Important notes:**
 - RSI and ATR use **Wilder smoothing** (`ewm(com=n-1, adjust=False)`), not the standard EMA span
-- All oscillators are normalised to `[0, 1]` before being stored as model features
-- `future_return` and `target_direction` columns are added at the end as prediction targets
+- All oscillators are normalised to `[0, 1]`
 
-**Section 12 — The Bot:**
+**Section 11 — The Dry Run (AAPL):**
+- The bot works straight on the DataFrame you built in Sections 0–10: nothing is saved or reloaded
 - Flash's buy-and-hold baseline from ₹10,000 (the Sacred Timeline)
-- Bot 1: SMA-20/50 trend crossover
+- Bot 1: SMA-20/50 trend follower
 - Bot 2: RSI 0.30/0.70 spider-sense
 - Transaction fees on every trade
 - Scoreboard: bots vs Flash on one chart, plus a results table
-- Side quest: run both bots on NVDA for its eventful last month
 - Every position is shifted by one day — no lookahead
+
+**Section 12 — The Job (NVDA):**
+- Change one line (`SYMBOL = 'NVDA'`) and rerun the notebook
+- Run both bots from 28 October 2026 to the end of the data
+- The Watcher's whisper: a hand-written override that includes **short** positions (`-1`)
+- Why the whisper is cheating: lookahead bias
 
 ---
 
@@ -106,7 +106,7 @@ Run the notebooks in order:
 
 ```
 1. data_loading.ipynb          → populates data/raw/
-2. technical_indicators.ipynb  → populates data/processed/
+2. technical_indicators.ipynb  → indicators + the bot (reads data/raw/, saves nothing)
 ```
 
 ---
@@ -128,9 +128,8 @@ Indices start with `^`. Crypto pairs use the `-USD` suffix.
 ## Submission Checklist
 
 - [ ] All TODO cells in Notebooks 1 and 2 are executed with visible outputs
-- [ ] `data/processed/AAPL_features.csv` exists (more symbols = bonus)
-- [ ] Section 12 is run and both answer cells are filled in
-- [ ] NVDA side quest is done (`data/processed/NVDA_features.csv` exists)
+- [ ] Section 11 is run on AAPL and its verdict cell is filled in (with your final values)
+- [ ] Section 12 is run with `SYMBOL = 'NVDA'` and its answer cell is filled in
 - [ ] Charts have titles, labelled axes, and legends
 - [ ] Committed under `week2-trading/` — `data/` folder is gitignored
 
