@@ -25,13 +25,17 @@ rule-based trading bot.
 
 ```
 week2-trading/
-├── data_loading.ipynb          ← Notebook 1: download + explore
-├── technical_indicators.ipynb  ← Notebook 2: indicators + the bot
+├── 01_data_loading.ipynb          ← Notebook 1: download + explore
+├── 02_technical_indicators.ipynb  ← Notebook 2: the indicators
+├── 03_trading_bot.ipynb           ← Notebook 3: the bot
 ├── data/
-│   └── raw/                    ← raw OHLCV CSVs  (auto-created)
-│       ├── SPY.csv
-│       ├── AAPL.csv
-│       └── ...
+│   ├── raw/                       ← raw OHLCV CSVs  (Notebook 1)
+│   │   ├── AAPL.csv
+│   │   ├── NVDA.csv
+│   │   └── ...
+│   └── processed/                 ← indicator CSVs  (Notebook 2)
+│       ├── AAPL_features.csv
+│       └── NVDA_features.csv
 └── README.md
 ```
 
@@ -42,7 +46,7 @@ week2-trading/
 
 ## Notebooks
 
-### Notebook 1 — `data_loading.ipynb`
+### Notebook 1 — `01_data_loading.ipynb`
 
 **What you do:**
 - Define project constants: directory paths, date range, and the full symbol universe across four markets (India, US, Crypto, Forex)
@@ -56,7 +60,7 @@ week2-trading/
 
 ---
 
-### Notebook 2 — `technical_indicators.ipynb`
+### Notebook 2 — `02_technical_indicators.ipynb`
 
 **What you do:**  
 Implement **10 indicators** using only `pandas` and `numpy` — no TA libraries.
@@ -78,20 +82,26 @@ Implement **10 indicators** using only `pandas` and `numpy` — no TA libraries.
 **Important notes:**
 - RSI and ATR use **Wilder smoothing** (`ewm(com=n-1, adjust=False)`), not the standard EMA span
 - All oscillators are normalised to `[0, 1]`
+- You draw two plots yourself: **1.2** (SMA crosses) and **3.2** (RSI with its bands). Every other plot is done for you
+- The last cell saves everything to `data/processed/<SYMBOL>_features.csv`. **Run the notebook twice:** once with `SYMBOL = 'AAPL'`, then again with `SYMBOL = 'NVDA'`
 
-**Section 11 — The Dry Run (AAPL):**
-- The bot works straight on the DataFrame you built in Sections 0–10: nothing is saved or reloaded
+---
+
+### Notebook 3 — `03_trading_bot.ipynb`
+
+Reads `AAPL_features.csv` and `NVDA_features.csv`. The charts are done for you; you write the bot.
+
+**Part 1 — The Dry Run (AAPL):**
 - Flash's buy-and-hold baseline from ₹10,000 (the Sacred Timeline)
-- Bot 1: SMA-20/50 trend follower
-- Bot 2: RSI 0.30/0.70 spider-sense
+- Bot 1: SMA-20/50 trend follower, written as a function
+- Bot 2: RSI 0.30/0.70 spider-sense, written as a function
 - Transaction fees on every trade
 - Scoreboard: bots vs Flash on one chart, plus a results table
 - Every position is shifted by one day — no lookahead
 
-**Section 12 — The Job (NVDA):**
-- Change one line (`SYMBOL = 'NVDA'`) and rerun the notebook
-- Run both bots from 28 October 2026 to the end of the data
-- The Watcher's whisper: a hand-written override that includes **short** positions (`-1`)
+**Part 2 — The Job (NVDA):**
+- Run the same two bot functions on NVDA, from 28 October 2026 to the end of the data
+- The Watcher's whisper: a hand-written override that includes **short** positions (`-1`) and **3× leverage**
 - Why the whisper is cheating: lookahead bias
 
 ---
@@ -105,8 +115,9 @@ pip install yfinance pandas numpy matplotlib
 Run the notebooks in order:
 
 ```
-1. data_loading.ipynb          → populates data/raw/
-2. technical_indicators.ipynb  → indicators + the bot (reads data/raw/, saves nothing)
+1. 01_data_loading.ipynb          → populates data/raw/
+2. 02_technical_indicators.ipynb  → run twice (AAPL, then NVDA) → populates data/processed/
+3. 03_trading_bot.ipynb           → reads data/processed/, runs the bot
 ```
 
 ---
@@ -127,10 +138,10 @@ Indices start with `^`. Crypto pairs use the `-USD` suffix.
 
 ## Submission Checklist
 
-- [ ] All TODO cells in Notebooks 1 and 2 are executed with visible outputs
-- [ ] Section 11 is run on AAPL and its verdict cell is filled in (with your final values)
-- [ ] Section 12 is run with `SYMBOL = 'NVDA'` and its answer cell is filled in
-- [ ] Charts have titles, labelled axes, and legends
+- [ ] All TODO cells in Notebooks 1, 2 and 3 are executed with visible outputs
+- [ ] `data/processed/AAPL_features.csv` and `data/processed/NVDA_features.csv` both exist (Notebook 2, run twice)
+- [ ] Both answer cells in Notebook 3 are filled in
+- [ ] Your two plots (Notebook 2, 1.2 and 3.2) have titles, labelled axes, and legends
 - [ ] Committed under `week2-trading/` — `data/` folder is gitignored
 
 ---
