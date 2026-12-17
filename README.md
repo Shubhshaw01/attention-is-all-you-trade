@@ -94,7 +94,7 @@ git push origin <your-name>
 | Week | What you'll do | Start here |
 |---|---|---|
 | 1 | Python for C++ people | [week1-python](week1-python/) |
-| 2 | Build a rule-based trading bot | coming soon |
+| 2 | Build a rule-based trading bot | [week2-trading](week2-trading/) |
 | 3 | Neural networks, just enough | coming soon |
 | 4 | Attention, the idea behind modern AI | coming soon |
 | 5 | Attention on real stock prices | coming soon |
